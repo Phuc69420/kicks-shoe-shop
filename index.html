@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICKS - Premium Sneaker Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-white: #ffffff;
+            --color-black: #000000;
+            --color-dark: #1e1e1e;
+            --color-dark-bg: #2c2c2c;
+            --color-light-gray: #f5f5f5;
+            --color-medium-gray: #d9d9d9;
+            --color-text-gray: #757575;
+            --color-light-text: #b3b3b3;
+            --color-border: #d9d9d9;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 12px;
+            --spacing-lg: 16px;
+            --spacing-xl: 24px;
+            --spacing-2xl: 32px;
+            --spacing-3xl: 48px;
+            --spacing-4xl: 64px;
+            --radius: 8px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-2xl);
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            gap: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--color-black);
+        }
+
+        nav {
+            display: flex;
+            gap: var(--spacing-4xl);
+            flex: 1;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--color-dark);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            transition: background-color 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--color-light-gray);
+        }
+
+        nav a:first-child {
+            background-color: var(--color-light-gray);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .cart-icon {
+            width: 39px;
+            height: 31px;
+            cursor: pointer;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 400;
+            border: 1px solid var(--color-dark-bg);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-medium-gray);
+            border-color: var(--color-text-gray);
+            color: var(--color-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+
+        .btn-primary {
+            background-color: var(--color-dark-bg);
+            color: var(--color-light-gray);
+            border-color: var(--color-dark-bg);
+        }
+
+        .btn-primary:hover {
+            background-color: #1a1a1a;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            padding: var(--spacing-2xl);
+            gap: var(--spacing-4xl);
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* Filter Menu */
+        .filter-menu {
+            width: 240px;
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background-color: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            height: fit-content;
+            position: sticky;
+            top: var(--spacing-2xl);
+        }
+
+        .filter-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .filter-title {
+            color: var(--color-dark);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            background-color: var(--color-light-gray);
+            font-size: 16px;
+            color: var(--color-dark);
+        }
+
+        .tag-close {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .checkbox-field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .checkbox-input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--color-dark-bg);
+        }
+
+        .checkbox-label {
+            flex: 1;
+            color: var(--color-dark);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .checkbox-description {
+            margin-left: 28px;
+            color: var(--color-text-gray);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .price-slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-value {
+            color: var(--color-dark);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #e6e6e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-dark-bg);
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-dark-bg);
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Product Section */
+        .product-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3xl);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-xl);
+        }
+
+        .search-filter {
+            display: flex;
+            gap: var(--spacing-xl);
+            align-items: center;
+            flex: 1;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            background-color: var(--color-white);
+            width: 327px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            color: var(--color-dark);
+            font-size: 16px;
+        }
+
+        .search-input::placeholder {
+            color: var(--color-light-text);
+        }
+
+        .search-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--color-dark);
+        }
+
+        .sort-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius);
+            border: none;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sort-btn.active {
+            background-color: var(--color-dark-bg);
+            color: var(--color-light-gray);
+        }
+
+        .sort-btn.inactive {
+            background-color: var(--color-light-gray);
+            color: var(--color-text-gray);
+        }
+
+        .sort-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background-color: var(--color-white);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 247px;
+            background-color: var(--color-light-gray);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-body {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .product-name {
+            color: var(--color-dark);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-lg);
+        }
+
+        .product-price {
+            color: var(--color-dark);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .add-btn {
+            padding: var(--spacing-md);
+            width: 64px;
+            background-color: var(--color-dark-bg);
+            color: var(--color-light-gray);
+            border: 1px solid var(--color-dark-bg);
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background-color: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            padding: var(--spacing-2xl);
+        }
+
+        .footer-content {
+            max-width: 1920px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--color-black);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            line-height: 1.4;
+            padding-bottom: var(--spacing-lg);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .footer-links a {
+            color: var(--color-dark);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-text-gray);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3xl);
+        }
+
+        .footer-contact-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--color-black);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-contact-icon {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--color-black);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                gap: var(--spacing-2xl);
+            }
+
+            .filter-menu {
+                width: 100%;
+                position: static;
+            }
+
+            nav {
+                gap: var(--spacing-2xl);
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-lg);
+            }
+
+            header {
+                padding: var(--spacing-lg);
+            }
+
+            nav {
+                gap: var(--spacing-lg);
+                order: 3;
+                flex-basis: 100%;
+                font-size: 14px;
+            }
+
+            .search-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+
+            .filter-menu {
+                order: 2;
+            }
+
+            footer {
+                padding: var(--spacing-lg);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: var(--spacing-md);
+            }
+
+            nav {
+                gap: var(--spacing-sm);
+                font-size: 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: var(--spacing-md);
+            }
+
+            .product-card {
+                padding: var(--spacing-md);
+                gap: var(--spacing-sm);
+            }
+
+            .product-image {
+                height: 180px;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sort-buttons {
+                width: 100%;
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .auth-buttons {
+                width: 100%;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-logo">KICKS.</div>
+        <nav>
+            <a href="#shop-all">Shop All</a>
+            <a href="#men">Men</a>
+            <a href="#woman">Woman</a>
+            <a href="#sale">Sale</a>
+        </nav>
+        <div class="header-actions">
+            <svg class="cart-icon" viewBox="0 0 39 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.625 1.29175H8.125L12.48 18.5872C12.6286 19.1818 13.0356 19.716 13.6298 20.0962C14.2239 20.4764 14.9674 20.6784 15.73 20.6667H31.525C32.2876 20.6784 33.0311 20.4764 33.6252 20.0962C34.2194 19.716 34.6264 19.1818 34.775 18.5872L37.375 7.75008H9.75M16.25 27.1251C16.25 27.8384 15.5225 28.4167 14.625 28.4167C13.7275 28.4167 13 27.8384 13 27.1251C13 26.4117 13.7275 25.8334 14.625 25.8334C15.5225 25.8334 16.25 26.4117 16.25 27.1251ZM34.125 27.1251C34.125 27.8384 33.3975 28.4167 32.5 28.4167C31.6025 28.4167 30.875 27.8384 30.875 27.1251C30.875 26.4117 31.6025 25.8334 32.5 25.8334C33.3975 25.8334 34.125 26.4117 34.125 27.1251Z" stroke="#1E1E1E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary">Sign in</button>
+                <button class="btn btn-primary">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filter Menu -->
+        <aside class="filter-menu">
+            <!-- Keywords -->
+            <div class="filter-section">
+                <div class="filter-title">Keywords</div>
+                <div class="keyword-tags">
+                    <span class="tag">Spring <span class="tag-close">×</span></span>
+                    <span class="tag">Smart <span class="tag-close">×</span></span>
+                    <span class="tag">Modern <span class="tag-close">×</span></span>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="filter-section">
+                <div class="checkbox-group">
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="running" class="checkbox-input" checked>
+                            <label for="running" class="checkbox-label">Running</label>
+                        </div>
+                        <div class="checkbox-description">Jogging & Gym</div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="casual" class="checkbox-input" checked>
+                            <label for="casual" class="checkbox-label">Casual</label>
+                        </div>
+                        <div class="checkbox-description">Everyday & Streetwear</div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="slipon" class="checkbox-input" checked>
+                            <label for="slipon" class="checkbox-label">Slip-on</label>
+                        </div>
+                        <div class="checkbox-description">Easy On & Off</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-section">
+                <div class="price-slider-container">
+                    <div class="price-header">
+                        <div class="filter-title">Price</div>
+                        <div class="price-value">$80-200</div>
+                    </div>
+                    <input type="range" class="slider" min="0" max="500" value="250">
+                </div>
+            </div>
+
+            <!-- Color -->
+            <div class="filter-section">
+                <div class="filter-title">Color</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="black" class="checkbox-input" checked>
+                            <label for="black" class="checkbox-label">Black</label>
+                        </div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="blue" class="checkbox-input" checked>
+                            <label for="blue" class="checkbox-label">Blue</label>
+                        </div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="red" class="checkbox-input" checked>
+                            <label for="red" class="checkbox-label">Red</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Size -->
+            <div class="filter-section">
+                <div class="filter-title">Size</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="size9" class="checkbox-input" checked>
+                            <label for="size9" class="checkbox-label">9</label>
+                        </div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="size10" class="checkbox-input" checked>
+                            <label for="size10" class="checkbox-label">10</label>
+                        </div>
+                    </div>
+                    <div class="checkbox-field">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="size12" class="checkbox-input" checked>
+                            <label for="size12" class="checkbox-label">12</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Section -->
+        <section class="product-section">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-filter">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search">
+                        <svg class="search-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 14L11.1 11.1M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn active">✓ New</button>
+                    <button class="sort-btn inactive">Price ascending</button>
+                    <button class="sort-btn inactive">Price descending</button>
+                    <button class="sort-btn inactive">Rating</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/XPROWIN XTREND Men's Sneakers.jpg" alt="XPROWIN XTREND Men's Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">XPROWIN XTREND Men's Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$120.00</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/Xprowin XM102 Men's Sneakers.jpg" alt="Xprowin XM102 Men's Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">Xprowin XM102 Men's Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$149.99</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/Ske Men's Sneakers.jpg" alt="Ske Men's Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">Ske Men's Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$189.99</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/CONXEGN Men's Sneakers.jpg" alt="CONXEGN Men's Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">CONXEGN Men's Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$149.99</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/SHY T&H Men's Canvas Sneakers.jpg" alt="SHY T&H Men's Canvas Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">SHY T&H Men's Canvas Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$189.99</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/Biti's Men's Sneakers.jpg" alt="Biti's Men's Sneakers">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name">Biti's Men's Sneakers</div>
+                        <div class="product-footer">
+                            <div class="product-price">$159.99</div>
+                            <button class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <!-- Logo & Social -->
+            <div class="footer-section">
+                <div class="footer-logo">KICKS.</div>
+                <div class="footer-social">
+                    <a href="#" title="Twitter">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" title="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" title="YouTube">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.615 3.18388C16.011 2.93788 7.984 2.93888 4.385 3.18388C0.488 3.44988 0.029 5.80388 0 11.9999C0.029 18.1849 0.484 20.5489 4.385 20.8159C7.985 21.0609 16.011 21.0619 19.615 20.8159C23.512 20.5499 23.971 18.1959 24 11.9999C23.971 5.81488 23.516 3.45088 19.615 3.18388Z"/>
+                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/>
+                        </svg>
+                    </a>
+                    <a href="#" title="LinkedIn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Information -->
+            <div class="footer-section">
+                <div class="footer-title">Information</div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#faq">FAQs</a>
+                    <a href="#locations">Store Locations</a>
+                </div>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-section">
+                <div class="footer-title">Customer Service</div>
+                <div class="footer-links">
+                    <a href="#guide">Shopping Guide</a>
+                    <a href="#shipping">Shipping & Delivery</a>
+                    <a href="#warranty">Warranty & Returns</a>
+                </div>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section">
+                <div class="footer-title">Contact Us</div>
+                <div class="footer-links">
+                    <a href="#about">About Us</a>
+                    <a href="#owner">About the Owner</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-section footer-contact">
+                <div class="footer-contact-title">Contact</div>
+                <div class="footer-contact-item">
+                    <svg class="footer-contact-icon" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.8125 6.25C20.0335 6.48821 21.1555 7.08532 22.0351 7.96492C22.9147 8.84452 23.5118 9.96658 23.75 11.1875M18.8125 1.25C21.3491 1.5318 23.7145 2.66772 25.5203 4.47126C27.3262 6.2748 28.465 8.63876 28.75 11.175M27.5 21.15V24.9C27.5015 25.2481 27.4301 25.5927 27.2907 25.9117C27.1512 26.2307 26.9467 26.517 26.6901 26.7523C26.4336 26.9877 26.1308 27.1669 25.801 27.2784C25.4712 27.3899 25.1218 27.4313 24.775 27.4C20.9286 26.982 17.2338 25.6677 13.9875 23.5625C10.9673 21.6433 8.40671 19.0827 6.48754 16.0625C4.37501 12.8015 3.06034 9.08874 2.65004 5.225C2.6188 4.87933 2.65988 4.53095 2.77066 4.20203C2.88145 3.87311 3.0595 3.57086 3.2935 3.31453C3.52749 3.05819 3.81229 2.85339 4.12978 2.71315C4.44726 2.57292 4.79046 2.50033 5.13754 2.5H8.88754C9.49417 2.49403 10.0823 2.70885 10.5422 3.10442C11.0022 3.49998 11.3026 4.04931 11.3875 4.65C11.5458 5.85008 11.8394 7.02841 12.2625 8.1625C12.4307 8.60991 12.4671 9.09614 12.3674 9.5636C12.2677 10.0311 12.0361 10.4601 11.7 10.8L10.1125 12.3875C11.892 15.5169 14.4831 18.1081 17.6125 19.8875L19.2 18.3C19.5399 17.9639 19.969 17.7323 20.4364 17.6326C20.9039 17.5329 21.3901 17.5693 21.8375 17.7375C22.9716 18.1607 24.15 18.4542 25.35 18.6125C25.9572 18.6982 26.5118 19.004 26.9082 19.4719C27.3046 19.9397 27.5153 20.537 27.5 21.15Z" stroke="#1E1E1E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="footer-contact-text">+1 (555) 123-4567</div>
+                </div>
+                <div class="footer-contact-item">
+                    <svg class="footer-contact-icon" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 25C4.3125 25 3.72396 24.7552 3.23438 24.2656C2.74479 23.776 2.5 23.1875 2.5 22.5V7.5C2.5 6.8125 2.74479 6.22396 3.23438 5.73438C3.72396 5.24479 4.3125 5 5 5H25C25.6875 5 26.276 5.24479 26.7656 5.73438C27.2552 6.22396 27.5 6.8125 27.5 7.5V22.5C27.5 23.1875 27.2552 23.776 26.7656 24.2656C26.276 24.7552 25.6875 25 25 25H5ZM15 16.25L5 10V22.5H25V10L15 16.25ZM15 13.75L25 7.5H5L15 13.75ZM5 10V7.5V22.5V10Z" fill="#1D1B20"/>
+                    </svg>
+                    <div class="footer-contact-text">support@KICKSshop.com</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add interactivity for filters and buttons
+        document.querySelectorAll('.tag-close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.parentElement.remove();
+            });
+        });
+
+        document.querySelectorAll('.sort-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.sort-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('inactive');
+                });
+                this.classList.remove('inactive');
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Product added to cart!');
+            });
+        });
+    </script>
+</body>
+</html>
